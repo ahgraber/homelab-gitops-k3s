@@ -399,7 +399,7 @@ README.md must include:
 ### Environment Variables
 
 ```bash
-export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"  # or age.key in repo root
+export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
 export AGE_PUBLIC_KEY="age1..."  # Public key for encryption
 ```
 
@@ -750,9 +750,7 @@ Refs #201
    # Should return nothing if all are encrypted
    ```
 
-2. **Never commit the age.key file** (it's in .gitignore)
-
-3. **Secrets in Ansible inventory** are also SOPS-encrypted (e.g., `host_vars/*.sops.yaml`)
+2. **Secrets in Ansible inventory** are also SOPS-encrypted (e.g., `host_vars/*.sops.yaml`)
 
 ### DNS & Networking
 

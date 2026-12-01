@@ -52,13 +52,13 @@ force-reset branch="main":
 [group("sops")]
 [doc("Initialize Age key for sops")]
 age-keygen:
-    test -f ./age.key || age-keygen --output ./age.key
+    test -f "${SOPS_AGE_KEY_FILE:?}" || { mkdir -p "$(dirname "${SOPS_AGE_KEY_FILE}")" && age-keygen --output "${SOPS_AGE_KEY_FILE}"; }
 
 [group("sops")]
 [doc("Substitute and encrypt sops secret template")]
 sops-encode tmpl:
     test -f .sops.yaml
-    test -f ./age.key
+    test -f "${SOPS_AGE_KEY_FILE:?}"
     [[ "{{ tmpl }}" == *.sops.yaml.tmpl ]]
     unset noclobber
     envsubst < {{ tmpl }} > {{ replace(tmpl, '.tmpl', '') }}
@@ -68,7 +68,7 @@ sops-encode tmpl:
 [doc("Encrypt all Kubernetes sops files not already encrypted")]
 sops-encrypt-all:
     test -f .sops.yaml
-    test -f ./age.key
+    test -f "${SOPS_AGE_KEY_FILE:?}"
     if [ -d ./kubernetes ]; then \
       find ./kubernetes -type f -name '*.sops.*' ! -name '*.tmpl' -exec grep -L 'ENC\[AES256_GCM' {} \; | while IFS= read -r file; do \
         [ -z "$file" ] || sops --encrypt --in-place "$file"; \

@@ -61,10 +61,10 @@ This repo configures a single Kubernetes ([k3s](https://k3s.io)) cluster with [A
    📍 _Using [SOPS](https://github.com/getsops/sops) with [Age](https://github.com/FiloSottile/age) allows us to encrypt secrets and use them in Ansible and Flux._
 
    a.
-   Create an Age private/public key (this file is gitignored)
+   Create an Age private/public key
 
    ```sh
-   age-keygen -o age.key
+   mkdir -p ~/.config/sops/age && age-keygen -o ~/.config/sops/age/keys.txt
    ```
 
    b.
@@ -431,8 +431,7 @@ The benefits of a public repository include:
         github.com ssh-rsa ...
     ```
 
-    (Alternatively, seed it from 1Password via `op inject` in
-    `bootstrap/resources.yaml.j2`, consistent with the rest of this repo.)
+    (Alternatively, seed it from 1Password via `op inject` in `bootstrap/resources.yaml.j2`, consistent with the rest of this repo.)
 
 04. Encrypt the secret:
 
@@ -440,12 +439,9 @@ The benefits of a public repository include:
     sops --encrypt --in-place ./bootstrap/github-deploy-key.sops.yaml
     ```
 
-05. Re-add the secret to the bootstrap SOPS apply list in
-    `scripts/bootstrap/apply_sops_secrets.sh` so it is created in `flux-system`
-    (or apply it manually with `sops exec-file ... kubectl apply`).
+05. Re-add the secret to the bootstrap SOPS apply list in `scripts/bootstrap/apply_sops_secrets.sh` so it is created in `flux-system` (or apply it manually with `sops exec-file ... kubectl apply`).
 
-06. Point the FluxInstance sync at SSH and reference the secret in
-    `./kubernetes/apps/flux-system/flux-instance/app/helmrelease.yaml`:
+06. Point the FluxInstance sync at SSH and reference the secret in `./kubernetes/apps/flux-system/flux-instance/app/helmrelease.yaml`:
 
     ```yaml
     spec:

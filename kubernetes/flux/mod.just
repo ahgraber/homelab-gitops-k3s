@@ -25,7 +25,7 @@ verify:
 [doc("Bootstrap Flux into the cluster")]
 bootstrap:
     test -f '{{ root_dir }}/kubeconfig'
-    test -f '{{ root_dir }}/age.key'
+    test -f "${SOPS_AGE_KEY_FILE:?}"
     sops --decrypt '{{ bootstrap_dir }}/age-key.sops.yaml' >/dev/null
     op whoami >/dev/null
     '{{ bootstrap_scripts_dir }}/apply_namespaces.sh'
