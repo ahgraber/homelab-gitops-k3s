@@ -62,7 +62,25 @@ spec:
       # ConfigMaps, which grafana-operator does not load. Dashboards are managed as
       # GrafanaDashboard CRs under apps/observability/grafana/app/dashboards.
       forceDeployDashboards: false
+    defaultRules:
+      disabled:
+        # replaced by etcd-rules below
+        etcdDatabaseHighFragmentationRatio: true
     additionalPrometheusRulesMap:
+      etcd-rules:
+        groups:
+          - name: etcd
+            rules:
+              - alert: etcdDatabaseHighFragmentationRatio
+                annotations:
+                  summary: etcd database is fragmented and above 50% of its quota.
+                  description: 'etcd cluster "{{ $labels.job }}": database on instance {{ $labels.instance }} is {{ $value | humanizePercentage }} in use and above 50% of the backend quota. Restart k3s on the node to defragment.'
+                expr: |
+                  (last_over_time(etcd_mvcc_db_total_size_in_use_in_bytes{job=~".*etcd.*"}[5m]) / last_over_time(etcd_mvcc_db_total_size_in_bytes{job=~".*etcd.*"}[5m])) < 0.5
+                  and on (instance) (last_over_time(etcd_mvcc_db_total_size_in_bytes{job=~".*etcd.*"}[5m]) / last_over_time(etcd_server_quota_backend_bytes{job=~".*etcd.*"}[5m])) > 0.5
+                for: 10m
+                labels:
+                  severity: warning
       dockerhub-rules:
         groups:
           - name: dockerhub
