@@ -5,7 +5,7 @@ It keeps a career profile and writes tailored resumes and cover letters for each
 
 ## Storage
 
-- PostgreSQL: database `dossier` on the shared CNPG cluster.
+- SQLite: `/data/dossier.db`.
   The app runs its migrations on start.
 - `/data`: nightly backups and zipped PDFs on a VolSync-backed PVC.
 
