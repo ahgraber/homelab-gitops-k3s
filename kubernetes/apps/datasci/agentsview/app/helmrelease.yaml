@@ -9,7 +9,7 @@ spec:
     kind: OCIRepository
     name: *app
   interval: 1h
-  timeout: 70m
+  timeout: 15m
   values:
     controllers:
       agentsview:
@@ -99,7 +99,7 @@ spec:
                 enabled: true
                 spec:
                   periodSeconds: 10
-                  failureThreshold: 360
+                  failureThreshold: 60
               liveness:
                 enabled: true
               readiness:
