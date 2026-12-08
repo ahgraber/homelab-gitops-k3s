@@ -33,12 +33,6 @@ spec:
       hostnames:
         - konflate.${SECRET_DOMAIN}
 
-    # keeps rendered diffs, the git mirror, and flate caches across restarts
-    persistence:
-      enabled: true
-      storageClass: ceph-block
-      size: 2Gi
-
     monitoring:
       serviceMonitor:
         enabled: true

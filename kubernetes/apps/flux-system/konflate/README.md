@@ -20,7 +20,7 @@ A one-line HelmRelease bump shows up as the actual resources that change, with b
   Each push to a PR reaches `POST /hooks` and re-renders within seconds; the 30m poll (`refreshInterval`) stays as a missed-webhook backstop.
   Only `/hooks` is exposed externally — the [webhook HTTPRoute](app/httproute.yaml) routes that one path through the Cloudflare tunnel, while the UI stays internal.
   This mirrors the Flux `github-webhook` receiver, so every GitHub-to-cluster delivery lives under one repo Settings → Webhooks page.
-- `persistence` (2Gi ceph-block) keeps rendered diffs, the bare git mirror, and flate's helm caches across restarts.
+- `persistence` is off: rendered diffs, the bare git mirror, and flate's caches live in an emptyDir and are rebuilt on each restart.
 
 ## Setup
 
@@ -86,7 +86,6 @@ The App already authenticates reads (raising the API rate limit), so `token` is 
 
 ## Dependencies
 
-- rook-ceph (cache/state PVC)
 - external-secrets (`onepassword` ClusterSecretStore)
 - envoy-internal gateway (`network` namespace) — the UI
 - envoy-external gateway + cloudflared tunnel (`network` namespace) — the `/hooks` webhook
@@ -94,7 +93,7 @@ The App already authenticates reads (raising the API rate limit), so `token` is 
 
 ## Gotchas
 
-- **Single instance only** — konflate holds PR/diff state in memory and uses an RWO cache PVC; the Deployment uses `strategy: Recreate` and the chart rejects `replicaCount > 1`.
+- **Single instance only** — konflate holds PR/diff state in memory; the Deployment uses `strategy: Recreate` and the chart rejects `replicaCount > 1`.
 - **Fork PRs are listed but never rendered** (`renderForkPrs: false`, the default) — rendering a fork runs untrusted code through flate (SSRF surface).
   Renovate PRs are branches, not forks, so they render fine.
 - **Write-back credentials are checked once at startup.**
