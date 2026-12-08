@@ -165,11 +165,11 @@ repos:
           - mdformat-simple-breaks
   # renovate: datasource=github-tags depName=rvben/rumdl-pre-commit
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.10
+    rev: v0.3.11
     hooks:
       # - id: rumdl      # Lint only (fails on issues)
       #   stages: [pre-commit]
-      - id: rumdl-fmt  # Auto-format (fixes what it can)
+      - id: rumdl-fmt # Auto-format (fixes what it can)
         stages: [pre-commit]
   # renovate: datasource=github-tags depName=astral-sh/ruff-pre-commit
   - repo: https://github.com/astral-sh/ruff-pre-commit
@@ -181,7 +181,7 @@ repos:
         stages: [pre-commit]
       - id: ruff-format
         name: Format with Ruff
-        types_or: [python, pyi, jupyter, markdown]  # also formats python blocks in md
+        types_or: [python, pyi, jupyter, markdown] # also formats python blocks in md
         stages: [pre-commit]
   # renovate: datasource=github-tags depName=kynan/nbstripout
   - repo: https://github.com/kynan/nbstripout
@@ -207,7 +207,7 @@ repos:
         stages: [pre-commit]
   # renovate: datasource=github-tags depName=scop/pre-commit-shfmt versioning=loose
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: "v3.14.1-1"
+    rev: "v3.15.0-1"
     hooks:
       - id: shfmt
         name: Format shell scripts
@@ -225,7 +225,7 @@ repos:
         stages: [pre-commit]
   # renovate: datasource=github-tags depName=biomejs/pre-commit
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.6.9
+    rev: v2.6.10
     hooks:
       - id: biome-check
         stages: [pre-commit]
@@ -242,7 +242,7 @@ repos:
   ### In this case, comment out this block until ".typos.toml" has been committed successfully
   # renovate: datasource=github-tags depName=crate-ci/typos
   - repo: https://github.com/crate-ci/typos
-    rev: "v1.52.2"
+    rev: "v1.53.0"
     hooks:
       - id: typos
         name: Spellcheck with Typos

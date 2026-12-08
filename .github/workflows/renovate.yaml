@@ -1,5 +1,6 @@
 ---
-# use own bot instead of Mend/Renovate app
+# Runs Renovate as this repo's own GitHub App instead of the hosted Mend Renovate app.
+# Needs the repo variable `BOT_APP_CLIENT_ID` and the repo secret `BOT_APP_PRIVATE_KEY` for that app.
 name: "Renovate"
 
 on: # yamllint disable-line rule:truthy
@@ -7,7 +8,7 @@ on: # yamllint disable-line rule:truthy
     branches: ["main"]
     paths:
       - .github/renovate.json5
-      - .renovate/**.json5
+      - .github/renovate/**.json5
   schedule:
     - cron: "0 * * * *"
   workflow_dispatch:
@@ -41,9 +42,21 @@ jobs:
   renovate:
     name: Renovate
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       packages: read # GHCR lookups for container datasources
     steps:
+      # Fails every run, on purpose, until the app is set up, with a message that says what to set.
+      - name: Check Renovate app settings
+        env:
+          CLIENT_ID: "${{ vars.BOT_APP_CLIENT_ID }}"
+          HAS_PRIVATE_KEY: "${{ secrets.BOT_APP_PRIVATE_KEY != '' }}"
+        run: |
+          if [[ -z "${CLIENT_ID}" || "${HAS_PRIVATE_KEY}" != "true" ]]; then
+            echo "::error title=Renovate app not set up::Set the variable BOT_APP_CLIENT_ID and the secret BOT_APP_PRIVATE_KEY for the GitHub App that runs Renovate. See 'GitHub repo setup' at https://ninerealmlabs.github.io/repo-template/"
+            exit 1
+          fi
+
       - name: Generate Token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
@@ -84,8 +97,7 @@ jobs:
           RENOVATE_PLATFORM: github
           RENOVATE_PLATFORM_COMMIT: enabled
         with:
-          ## Intentionally rely on repository config discovery for .github/renovate.json5.
-          ## Setting configurationFile here can cause the same config to be loaded twice.
-          # configurationFile: .github/renovate.json5
+          # Renovate finds .github/renovate.json5 through repository config discovery.
+          # Setting configurationFile here would load the same config twice.
           token: "${{ steps.app-token.outputs.token }}"
           renovate-version: "${{ inputs.version || 'latest' }}"

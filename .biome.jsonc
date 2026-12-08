@@ -1,9 +1,9 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.14/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "root": true,
 
   "files": {
-    "includes": ["**/*.{js,ts,jsx,tsx,json,jsonc,css,html}", "!!**/node_modules", "!!**/dist", "!!**/build"],
+    "includes": ["**/*.{js,ts,jsx,tsx,json,jsonc,css,html,yaml,yml}", "!!**/node_modules", "!!**/dist", "!!**/build"],
     "ignoreUnknown": true
   },
 
@@ -16,7 +16,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended"
     }
   },
   "assist": {
@@ -71,5 +71,9 @@
     "formatter": {
       "enabled": true
     }
-  }
+  },
+
+  // Matches `.yamllint.yaml`, whose `brackets` rule allows no spaces inside `[]`.
+  // Biome's `yaml` settings have no `bracketSpacing`, so this override sets it for YAML files only.
+  "overrides": [{ "includes": ["**/*.{yaml,yml}"], "formatter": { "bracketSpacing": false } }]
 }

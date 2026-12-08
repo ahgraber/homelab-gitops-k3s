@@ -1,10 +1,11 @@
 # Changes here will be overwritten by Copier
-_commit: 2026.8.0
-_src_path: gh:ninerealmlabs/precommit-template
+_commit: 2026.12.1
+_src_path: gh:ninerealmlabs/repo-template
 ai: true
 conventional_commits: true
 docker: true
 editorconfig: true
+github: true
 github_actions: true
 markdown: true
 markdown_render_check: true
@@ -13,6 +14,5 @@ python: true
 shell: true
 typos: true
 web_format: true
-web_format_tool: biome
 yaml: true
 
