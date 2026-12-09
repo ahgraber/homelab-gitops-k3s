@@ -23,7 +23,7 @@ spec:
         annotations:
           reloader.stakater.com/search: "true"
           # renovate: datasource=docker image=ghcr.io/ahgraber/aimlbling-about
-          cache.cloudflare.com/tag: &cacheTag "2026.12.081018"
+          cache.cloudflare.com/tag: &cacheTag "2026.12.081945"
         replicas: 2
         strategy: RollingUpdate
         containers:
