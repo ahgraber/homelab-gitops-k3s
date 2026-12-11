@@ -16,7 +16,7 @@ spec:
   values:
     image:
       repository: us-docker.pkg.dev/fairwinds-ops/oss/goldilocks
-      tag: v4.16.5@sha256:87bda72af34f87feae3a3c5893c17f486c7609576dd463f0f5034b7516374fc2
+      tag: v4.16.6@sha256:b02f7821d9e4eb26e0237aad54744a8a68fc4b41dce34bc531f645a5abc978de
       pullPolicy: Always
 
     controller:
