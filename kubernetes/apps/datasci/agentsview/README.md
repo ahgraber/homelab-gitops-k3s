@@ -32,7 +32,7 @@ workstation C ─ agentsview pg push ─┘        ▲                          
 | Mode                             | `PG_SERVE=1` → entrypoint runs `agentsview pg serve`                                                             |
 | Database                         | `agentsview` on the `datasci16` cluster                                                                          |
 | Connection string                | `POSTGRES_URL` from the `database-agentsview` secret, templated in `db/postgres.yaml` to carry `sslmode=require` |
-| Data dir (`AGENTSVIEW_DATA_DIR`) | `/data`, an emptyDir — holds only `config.toml`                                                                  |
+| Data dir (`AGENTSVIEW_DATA_DIR`) | `/data/app`, on an emptyDir mounted at `/data` — holds only `config.toml`                                        |
 | Ingress                          | `envoy-internal`, Authelia OIDC via `SecurityPolicy`                                                             |
 
 `--public-url=https://agentsview.${SECRET_DOMAIN}` is not cosmetic.
@@ -80,8 +80,8 @@ Run this once per workstation.
 
 ## Semantic search
 
-Workstations embed their own sessions with OpenAI `text-embedding-3-small` and push the vectors with `pg push`.
-The hub embeds nothing; it calls the same OpenAI endpoint only to encode each search query.
+Workstations embed their own sessions with OpenAI `text-embedding-3-small` through OpenRouter and push the vectors with `pg push`.
+The hub embeds nothing; it calls the same OpenRouter endpoint only to encode each search query.
 A session becomes semantically searchable once the workstation that owns it has embedded and pushed it.
 Text search works without any of this, and keeps working when semantic search is unavailable.
 
@@ -99,22 +99,23 @@ kubectl exec -n datasci "$(kubectl get pods -n datasci -l cnpg.io/instanceRole=p
 
 Either way nothing crashes without it: AgentsView attempts the same statement during schema setup and logs a one-line notice when it is refused.
 
-`halfvec` needs pgvector 0.7.0 or newer; `\dx` in psql shows the installed version.
+Semantic search needs pgvector 0.8.0 or newer; `\dx` in psql shows the installed version.
+On an older version, `pg push` skips the vector phase and semantic search is unavailable, while text search keeps working.
 
 2. The `[vector]` block in [app/config/config.toml](app/config/config.toml).
-   An init container copies that file to `/data/config.toml` on every pod start — a copy rather than a mount, because the server writes a generated auth token back into it and treats a write failure as fatal.
+   An init container copies that file to `/data/app/config.toml` on every pod start — a copy rather than a mount, because the server writes a generated auth token back into it and treats a write failure as fatal.
    Model identity (`model`, `dimension`, `max_input_chars`, and any prefixes or suffixes) must match every workstation exactly; those fields form the generation fingerprint, and a mismatch leaves the hub with no vectors it can compare against.
    Transport settings (endpoint, `api_key_env`, timeouts) may differ.
    `agentsview pg vectors list` shows which generations PostgreSQL holds.
 
 3. The OpenAI API key, in the `openai-api-key` field of the `datasci.agentsview` 1Password item.
-   [app/secret-embeddings.externalsecret.yaml](app/secret-embeddings.externalsecret.yaml) syncs it into the `agentsview-embeddings` secret, and the HelmRelease exposes it as `AGENTSVIEW_OPENAI_API_KEY`.
+   [app/secret-embeddings.externalsecret.yaml](app/secret-embeddings.externalsecret.yaml) syncs it into the `agentsview-embeddings` secret, and the HelmRelease exposes it as `AGENTSVIEW_OPENROUTER_API_KEY`.
 
 `pg serve` matches its config to a pushed generation only at startup.
 If the pod starts before any workstation has pushed vectors, restart it after the first push.
 
 On a workstation, add the same `[vector]` block to `~/.agentsview/config.toml`, with `api_key_env` naming a variable the local `agentsview serve` process can read.
-Run `agentsview embeddings build` once to embed the existing archive; after that the daemon embeds new sessions after each sync, and `pg push` uploads them.
+Run `agentsview index embeddings build` once to embed the existing archive; after that the daemon embeds new sessions after each sync, and `pg push` uploads them.
 
 ## Recovering from a schema incompatibility
 
