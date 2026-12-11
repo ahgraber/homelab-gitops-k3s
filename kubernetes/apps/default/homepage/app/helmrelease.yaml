@@ -41,7 +41,7 @@ spec:
                 memory: 225M
             securityContext:
               allowPrivilegeEscalation: false
-              capabilities: { drop: ["ALL"] }
+              capabilities: {drop: ["ALL"]}
         serviceAccount:
           identifier: *app
 

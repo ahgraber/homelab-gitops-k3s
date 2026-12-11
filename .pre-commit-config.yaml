@@ -165,7 +165,7 @@ repos:
           - mdformat-simple-breaks
   # renovate: datasource=github-tags depName=rvben/rumdl-pre-commit
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.4.0
+    rev: v0.4.2
     hooks:
       # - id: rumdl      # Lint only (fails on issues)
       #   stages: [pre-commit]
@@ -173,7 +173,7 @@ repos:
         stages: [pre-commit]
   # renovate: datasource=github-tags depName=astral-sh/ruff-pre-commit
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.17.6"
+    rev: "v0.17.7"
     hooks:
       - id: ruff-check
         name: Lint with Ruff
@@ -192,7 +192,7 @@ repos:
         stages: [pre-commit]
   # renovate: datasource=github-tags depName=AleksaC/hadolint-py
   - repo: https://github.com/AleksaC/hadolint-py
-    rev: "v2.15.1"
+    rev: "v2.16.1"
     hooks:
       - id: hadolint
         name: Lint Dockerfiles
