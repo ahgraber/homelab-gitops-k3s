@@ -74,7 +74,6 @@ spec:
             # securityContext:
             #   allowPrivilegeEscalation: false
             #   capabilities: { drop: ["ALL"] }
-
     # defaultPodOptions:
     #   securityContext:
     #     # runAsGroup: 65534

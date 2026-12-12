@@ -1,5 +1,4 @@
 ---
-
 # This helmfile is for extracting and installing Custom Resource Definitions (CRDs) from Helm charts.
 # It is not intended to be used with helmfile apply or helmfile sync.
 
@@ -21,7 +20,7 @@ releases:
   - name: envoy-gateway
     namespace: network
     chart: oci://mirror.gcr.io/envoyproxy/gateway-helm
-    version: v1.10.0
+    version: v1.10.1
 
   - name: grafana-operator
     namespace: observability
@@ -31,4 +30,4 @@ releases:
   - name: kube-prometheus-stack
     namespace: observability
     chart: oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
-    version: 94.5.0
+    version: 96.2.0
