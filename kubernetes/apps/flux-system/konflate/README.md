@@ -14,6 +14,7 @@ A one-line HelmRelease bump shows up as the actual resources that change, with b
 - `config.repo: github://ahgraber/homelab-gitops-k3s` — the repo it watches.
 - `config.clusterPath` is left empty (repo root) because this repo's Flux `spec.path` values are root-relative (`./kubernetes/...`), which is what flate resolves against.
 - `config.verifyImages: true` — HEAD-checks each newly referenced container image against its registry to catch typo'd or not-yet-pushed tags before they ImagePullBackOff.
+- `config.maxDiffConcurrency: 2` — at the auto value (4), a batch of stale renders exceeded the chart's 1Gi memory limit and was OOM-killed.
 - **Write-back is on** (`statusChecks` + `prComments`): konflate posts a Check Run named `Konflate` on each PR head and one summary comment per PR, edited in place on every re-render.
   Both link back to `config.publicUrl`.
 - **A repo-level webhook drives renders.**

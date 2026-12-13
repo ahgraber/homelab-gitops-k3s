@@ -15,6 +15,7 @@ spec:
       # clusterPath stays empty: Flux spec.path values here are root-relative
       # (./kubernetes/...), which is exactly what flate resolves against
       verifyImages: true
+      maxDiffConcurrency: 2
       # write-back via the GitHub App in the konflate secret (client id +
       # private key); post a Check Run and an in-place summary comment per PR
       statusChecks: true
