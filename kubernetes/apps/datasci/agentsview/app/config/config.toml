@@ -30,3 +30,7 @@ dimension = 1536
 [vector.embeddings.servers.openrouter]
 endpoint = "https://openrouter.ai/api/v1"
 api_key_env = "AGENTSVIEW_OPENROUTER_API_KEY"
+
+[friction]
+enabled = true
+timezone = "America/New_York"
