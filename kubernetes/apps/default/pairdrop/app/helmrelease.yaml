@@ -29,6 +29,7 @@ spec:
               tag: v1.11.3@sha256:14f2f9da12c7c26708b0077ca1c425a2bef799c333408baf0540ca4d7a9f0205
             env:
               TZ: "America/New_York"
+              RTC_CONFIG: /config/rtc_config.json
             resources:
               requests:
                 cpu: 100m
@@ -39,12 +40,60 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: ["ALL"]}
+      stun:
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/coturn/coturn
+              tag: 4.19.2-r0@sha256:ccdbc51e6f072130b0fc9eebda21f8d026d0a25581746c52557e887818011a3f
+            args:
+              - --stun-only
+              - --no-tcp
+              - --no-tls
+              - --listening-port=3478
+              - --log-file=stdout
+            probes:
+              liveness: {enabled: false}
+              readiness: {enabled: false}
+              startup: {enabled: false}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 16M
+              limits:
+                memory: 64M
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"], add: ["NET_BIND_SERVICE"]}
+    configMaps:
+      rtc:
+        data:
+          rtc_config.json: |
+            {
+              "sdpSemantics": "unified-plan",
+              "iceServers": [
+                {"urls": "stun:10.2.118.8:3478"},
+                {"urls": "stun:stun.l.google.com:19302"}
+              ]
+            }
     service:
       app:
         controller: pairdrop
         ports:
           http:
             port: 3000
+      stun:
+        controller: stun
+        type: LoadBalancer
+        annotations:
+          lbipam.cilium.io/ips: 10.2.118.8
+        externalTrafficPolicy: Cluster
+        ports:
+          stun:
+            port: 3478
+            protocol: UDP
     route:
       app:
         hostnames:
@@ -71,3 +120,18 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /root/.npm/_logs
+      rtc-config:
+        type: configMap
+        identifier: rtc
+        advancedMounts:
+          pairdrop:
+            app:
+              - path: /config/rtc_config.json
+                subPath: rtc_config.json
+                readOnly: true
+      coturn-state:
+        type: emptyDir
+        advancedMounts:
+          stun:
+            app:
+              - path: /var/lib/coturn
