@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: docker.io/wabayang/jelu
-              tag: 0.90.3@sha256:014cbc6414e818bbf44d8593e2800c7f26be8a0c715305f35e66c46330ac7aa7
+              tag: 0.90.5@sha256:412d4182aef1c306b29eabd2c5c0ff01dc461133008463332fae737e32580189
             env:
               TZ: "America/New_York"
               SERVER_PORT: &port 11111
