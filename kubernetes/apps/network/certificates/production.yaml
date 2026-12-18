@@ -14,6 +14,7 @@ spec:
     kind: ClusterIssuer
   privateKey:
     algorithm: ECDSA
+    size: 384
   secretName: "${SECRET_DOMAIN/./-}-production-tls"
   # secretTemplate:
   #   annotations:

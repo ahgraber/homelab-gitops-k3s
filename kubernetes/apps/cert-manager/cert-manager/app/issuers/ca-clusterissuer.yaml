@@ -20,7 +20,7 @@ spec:
   secretName: root-secret
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     encoding: PKCS8
     rotationPolicy: Always
   usages:
