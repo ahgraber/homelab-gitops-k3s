@@ -43,7 +43,7 @@ releases:
     namespace: external-secrets
     chart: oci://ghcr.io/external-secrets/charts/external-secrets
     # renovate: datasource=docker depName=ghcr.io/external-secrets/charts/external-secrets
-    version: 2.15.0
+    version: 3.0.0
     values: ["./templates/values.yaml.gotmpl"]
     needs: ["cert-manager/cert-manager"]
 
