@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: ghcr.io/aientech/dossier
-              tag: v1.16.0@sha256:fb58521c7ca775b84b0dbabbda7ecac96c5b46d79976147078413f81cf9d66df
+              tag: v1.17.0@sha256:ca2f08d5dcb27a4fbd94d7185a2651c784ddb43ec5f012cc9e7c411c2b92f1bd
             env:
               TZ: "America/New_York"
               DOSSIER_TELEMETRY: "off"
