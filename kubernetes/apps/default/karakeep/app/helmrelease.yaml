@@ -111,7 +111,7 @@ spec:
           app:
             image:
               repository: ghcr.io/karakeep-app/karakeep-chrome
-              tag: 158.0.8127.88-r1
+              tag: 159.0.8154.112-r1
             args:
               - --disable-gpu
               - --hide-scrollbars
