@@ -192,7 +192,7 @@ repos:
         stages: [pre-commit]
   # renovate: datasource=github-tags depName=AleksaC/hadolint-py
   - repo: https://github.com/AleksaC/hadolint-py
-    rev: "v2.16.1"
+    rev: "v2.17.0"
     hooks:
       - id: hadolint
         name: Lint Dockerfiles
